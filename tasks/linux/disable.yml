@@ -41,6 +41,7 @@
   file:
     path: "/etc/profile.d/proxy.sh"
     state: absent
+  become: true
   register: proxy_profile_result
 
 - name: Ensure that sudo not use the proxy
@@ -52,6 +53,7 @@
     marker: "# {mark} - Ansible managed block - Ensure that sudo use the proxy"
     state: absent
     validate: /usr/sbin/visudo -cf %s
+  become: true
   register: proxy_sudo_result
   when: proxy_sudo | bool
 
@@ -70,6 +72,7 @@
       file:
         path: /etc/systemd/system.conf.d/proxy.conf
         state: absent
+      become: true
       register: proxy_systemd_result
 
     - name: Configure the systemd to no use the proxy at runtime
